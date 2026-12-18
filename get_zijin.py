@@ -10,8 +10,8 @@ print(lg.error_msg)
 rs = bs.query_history_k_data_plus(
     "sh.601899",
     "date,open,high,low,close,volume,amount,turn,pctChg",
-    start_date="2023-01-01",
-    end_date="2026-12-04",
+    start_date="2022-01-01",
+    end_date="2026-11-30",
     frequency="d",
     adjustflag="2"
 )
@@ -50,7 +50,7 @@ df['近20日高'] = df['high'].rolling(20).max().shift(1)
 df['20日均量'] = df['volume'].rolling(20).mean()
 
 # 3. 放量条件：成交量大于20日均量的1.5倍
-df['放量'] = df['volume'] > df['20日均量'] * 1.5
+df['放量'] = df['volume'] > df['20日均量'] * 2
 
 # 4. 买入条件：突破20日高点 + 放量 + 前面的顺势条件同时成立
 df['买入'] = (df['close'] > df['近20日高']) & df['放量'] & df['shunshi']
@@ -58,5 +58,3 @@ df['买入'] = (df['close'] > df['近20日高']) & df['放量'] & df['shunshi']
 # 打印触发这个买入信号的记录
 print("===== 突破+放量+顺势 买入信号 =====")
 print(df[df['买入'] == True][['date','close','近20日高','volume','20日均量']])
-
-
